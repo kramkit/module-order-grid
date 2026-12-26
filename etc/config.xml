@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_ordergrid>
+            <general>
+                <enabled>1</enabled>
+                <dispatch_hours>24</dispatch_hours>
+                <dispatch_business_days>0</dispatch_business_days>
+                <dispatch_cutoff_time>14:00</dispatch_cutoff_time>
+                <dispatch_ship_by_time>17:00</dispatch_ship_by_time>
+                <dispatch_weekdays>1,2,3,4,5</dispatch_weekdays>
+                <dispatch_holidays/>
+            </general>
+        </kramkit_ordergrid>
+    </default>
+</config>

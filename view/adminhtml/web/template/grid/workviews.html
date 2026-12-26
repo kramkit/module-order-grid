@@ -1,0 +1,33 @@
+<div class="kk-order-workviews" data-bind="if: columns.length && filters.length">
+    <div class="kk-order-workviews__controls" role="group" data-bind="attr: {'aria-label': groupLabel}">
+        <span class="kk-order-workviews__label" data-bind="text: groupLabel" aria-hidden="true"></span>
+        <!-- ko foreach: presets -->
+        <!-- ko if: !$data.shared && $parent.isAvailable($data) -->
+        <button type="button" class="action-default kk-order-workviews__preset" data-bind="
+            text: label,
+            click: $parent.applyPreset.bind($parent),
+            attr: {'aria-current': $parent.activePreset === id ? 'true' : null}"></button>
+        <!-- /ko -->
+        <!-- /ko -->
+        <!-- ko if: sharedCount -->
+        <details class="kk-order-workviews__shared">
+            <summary data-bind="i18n: 'Shared work views'"></summary>
+            <div class="kk-order-workviews__shared-list">
+                <!-- ko foreach: presets -->
+                <!-- ko if: $data.shared && $parent.isAvailable($data) -->
+                <button type="button" class="action-default kk-order-workviews__preset" data-bind="
+                    text: label,
+                    click: $parent.applyPreset.bind($parent),
+                    attr: {'aria-current': $parent.activePreset === id ? 'true' : null}"></button>
+                <!-- /ko -->
+                <!-- /ko -->
+            </div>
+        </details>
+        <!-- /ko -->
+        <button type="button" class="action-tertiary kk-order-workviews__refresh"
+                data-bind="i18n: 'Refresh orders', click: refreshOrders, disable: refreshing"></button>
+        <button type="button" class="action-tertiary kk-order-workviews__reset"
+                data-bind="i18n: 'Reset work filters', click: resetWorkFilters"></button>
+    </div>
+    <p class="kk-order-workviews__message" role="status" data-bind="text: message"></p>
+</div>

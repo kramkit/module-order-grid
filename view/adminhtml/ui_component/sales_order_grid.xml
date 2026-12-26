@@ -1,0 +1,332 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <listingToolbar name="listing_top">
+        <container name="kk_workviews" component="KramKit_OrderGrid/js/workviews" displayArea="dataGridActions" sortOrder="15">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="displayArea" xsi:type="string">dataGridActions</item>
+                </item>
+            </argument>
+        </container>
+        <filters name="listing_filters">
+            <filterInput name="kk_exact_orders" provider="${ $.parentName }" sortOrder="3">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="filter" xsi:type="array">
+                            <item name="conditionType" xsi:type="string">eq</item>
+                        </item>
+                    </item>
+                </argument>
+                <settings>
+                    <label translate="true">Exact order numbers</label>
+                    <placeholder translate="true">Up to 50, separated by commas</placeholder>
+                    <dataScope>kk_exact_orders</dataScope>
+                </settings>
+            </filterInput>
+            <filterInput name="kk_exact_skus" provider="${ $.parentName }" sortOrder="4">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="filter" xsi:type="array">
+                            <item name="conditionType" xsi:type="string">eq</item>
+                        </item>
+                    </item>
+                </argument>
+                <settings>
+                    <label translate="true">Exact product SKUs</label>
+                    <placeholder translate="true">Up to 50, separated by commas</placeholder>
+                    <dataScope>kk_exact_skus</dataScope>
+                </settings>
+            </filterInput>
+            <filterInput name="kk_exact_tracking" provider="${ $.parentName }" sortOrder="5">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="filter" xsi:type="array">
+                            <item name="conditionType" xsi:type="string">eq</item>
+                        </item>
+                    </item>
+                </argument>
+                <settings>
+                    <label translate="true">Exact tracking numbers</label>
+                    <placeholder translate="true">Up to 50, separated by commas</placeholder>
+                    <dataScope>kk_exact_tracking</dataScope>
+                </settings>
+            </filterInput>
+        </filters>
+    </listingToolbar>
+    <columns name="sales_order_columns">
+        <column name="kk_queue" component="KramKit_OrderGrid/js/queue">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Order queue</label>
+                <sortable>false</sortable>
+                <options class="KramKit\OrderGrid\Model\Source\Queue"/>
+                <dataType>select</dataType>
+                <bodyTmpl>KramKit_OrderGrid/grid/cells/queue</bodyTmpl>
+            </settings>
+        </column>
+        <column name="kk_tracking_status" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Tracking status</label>
+                <sortable>false</sortable>
+                <options class="KramKit\OrderGrid\Model\Source\TrackingStatus"/>
+                <dataType>select</dataType>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_age_hours">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Order age (h)</label>
+                <sortable>true</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_qty">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Qty ordered</label>
+                <sortable>true</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_paid" class="Magento\Sales\Ui\Component\Listing\Column\PurchasedPrice">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Paid (purchased)</label>
+                <sortable>true</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_currency">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Order currency</label>
+                <sortable>true</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_shipping_method">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipping method code</label>
+                <sortable>true</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_coupon">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Coupon code</label>
+                <sortable>true</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_skus">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Product SKUs</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_products">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Products</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_tracking">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Tracking numbers</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_dispatch" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">First shipment</label>
+                <options class="KramKit\OrderGrid\Model\Source\Dispatch"/>
+                <dataType>select</dataType>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_deadline">
+            <settings>
+                <label translate="true">First shipment due (UTC)</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_policy">
+            <settings>
+                <label translate="true">Dispatch policy</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_signals">
+            <settings>
+                <label translate="true">Order signals</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_invoices">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Invoice numbers</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_shipments">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipment numbers</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_creditmemos">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Credit memo numbers</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_country">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipping country (ISO)</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_destination_city">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipping city</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_postcode">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipping postcode</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_company">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipping company</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_balance" class="Magento\Sales\Ui\Component\Listing\Column\PurchasedPrice">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Balance (purchased)</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_tax" class="Magento\Sales\Ui\Component\Listing\Column\PurchasedPrice">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Tax (purchased)</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_discount" class="Magento\Sales\Ui\Component\Listing\Column\PurchasedPrice">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Discount (purchased)</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_weight">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Order weight</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_order_type" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Checkout type</label>
+                <options class="KramKit\OrderGrid\Model\Source\CheckoutType"/>
+                <dataType>select</dataType>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_labels" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Team labels</label>
+                <options class="KramKit\OrderGrid\Model\Source\Labels"/>
+                <dataType>select</dataType>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_shipment_pattern" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Shipment count</label>
+                <options class="KramKit\OrderGrid\Model\Source\ShipmentPattern"/>
+                <dataType>select</dataType>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_tracking_gaps">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Shipments without tracking</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_shipment_tracking">
+            <settings>
+                <label translate="true">Tracking by shipment</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_fulfillment" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Fulfillment progress</label>
+                <options class="KramKit\OrderGrid\Model\Source\FulfillmentProgress"/>
+                <dataType>select</dataType>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_remaining_qty">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Qty left to ship</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="kk_remaining_skus">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">SKUs left to ship</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+    </columns>
+</listing>

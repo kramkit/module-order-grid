@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Ui\Config\Data">
+        <plugin name="kramkit_order_grid_columns" type="KramKit\OrderGrid\Plugin\ColumnAccess"/>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <plugin name="kramkit_order_grid_report" type="KramKit\OrderGrid\Plugin\OrderReport"/>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\Reporting">
+        <plugin name="kramkit_order_grid_sort" type="KramKit\OrderGrid\Plugin\OrderReport"/>
+    </type>
+    <type name="Magento\Sales\Model\ResourceModel\Order\Grid\Collection">
+        <plugin name="kramkit_order_grid_snapshots" type="KramKit\OrderGrid\Plugin\OrderCollection"/>
+    </type>
+    <type name="Magento\Ui\Model\Export\MetadataProvider">
+        <plugin name="kramkit_order_grid_export" type="KramKit\OrderGrid\Plugin\ExportText"/>
+    </type>
+    <type name="Magento\Ui\Model\Export\ConvertToCsv">
+        <plugin name="kramkit_order_grid_csv" type="KramKit\OrderGrid\Plugin\OrderReport"/>
+    </type>
+    <type name="Magento\Ui\Model\Export\ConvertToXml">
+        <plugin name="kramkit_order_grid_xml" type="KramKit\OrderGrid\Plugin\OrderXmlExport"/>
+    </type>
+</config>

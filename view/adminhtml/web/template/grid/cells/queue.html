@@ -1,0 +1,16 @@
+<div class="data-grid-cell-content">
+    <button type="button"
+            class="kk-order-queue"
+            aria-haspopup="dialog"
+            data-bind="
+                visible: $col.getLabel($row()),
+                text: $col.getLabel($row()),
+                css: $col.getBadgeClass($row()),
+                attr: {'aria-label': $col.getBadgeLabel($row())},
+                click: function (data, event) { $col.openPreview($row(), event); },
+                clickBubble: false,
+                event: {
+                    keydown: function (data, event) { return $col.keepButtonKey(event); },
+                    keyup: function (data, event) { return $col.keepButtonKey(event); }
+                }"></button>
+</div>

@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="kramkit_ordergrid" translate="label" sortOrder="860" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Admin Order Grid Enhancements</label>
+            <tab>sales</tab>
+            <resource>KramKit_OrderGrid::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Order Queue</label>
+                <field id="enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Enhanced Columns</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Applies to Sales > Orders and its native exports. Review role permissions before enabling. For large stores, see the optional Partial shipments index in the installation guide.</comment>
+                </field>
+                <field id="dispatch_hours" type="text" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>First Shipment Target (Hours)</label>
+                    <comment>Enter a whole number from 1 to 8760. This target counts weekends and holidays in elapsed-hours mode.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-8760</validate>
+                    <backend_model>KramKit\OrderGrid\Model\DispatchHours</backend_model>
+                </field>
+                <field id="dispatch_business_days" type="select" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Use Business Calendar for Dispatch</label>
+                    <comment>Use the order store's timezone, cutoff, working weekdays, and holidays to determine the dispatch deadline.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>KramKit\OrderGrid\Model\DispatchCalendarConfig</backend_model>
+                </field>
+                <field id="dispatch_cutoff_time" type="text" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order Cutoff Time</label>
+                    <comment>Local time in HH:MM, using a 24-hour clock. Orders at or before the cutoff on a working day are due that day.</comment>
+                    <validate>required-entry</validate>
+                    <backend_model>KramKit\OrderGrid\Model\DispatchCalendarConfig</backend_model>
+                </field>
+                <field id="dispatch_ship_by_time" type="text" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Daily Ship-by Time</label>
+                    <comment>Local time in HH:MM, at or after the order cutoff. Orders placed after the cutoff or on a nonworking date are due at this time on the next working day.</comment>
+                    <validate>required-entry</validate>
+                    <backend_model>KramKit\OrderGrid\Model\DispatchCalendarConfig</backend_model>
+                </field>
+                <field id="dispatch_weekdays" type="multiselect" translate="label comment" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Working Weekdays</label>
+                    <comment>Select at least one day on which orders can be dispatched.</comment>
+                    <validate>required-entry</validate>
+                    <source_model>KramKit\OrderGrid\Model\Source\Weekdays</source_model>
+                    <backend_model>KramKit\OrderGrid\Model\DispatchCalendarConfig</backend_model>
+                </field>
+                <field id="dispatch_holidays" type="textarea" translate="label comment" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Dispatch Holidays</label>
+                    <comment>Enter up to 366 local dates in YYYY-MM-DD format, one per line. The calendar skips these dates.</comment>
+                    <backend_model>KramKit\OrderGrid\Model\DispatchCalendarConfig</backend_model>
+                </field>
+                <field id="shared_views" type="textarea" translate="label comment" sortOrder="95" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Shared Work Views</label>
+                    <comment>Optional JSON array of named filters and columns. See the shared work views guide for supported fields.</comment>
+                    <backend_model>KramKit\OrderGrid\Model\Config\SharedViews</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_ordergrid_label_state" resource="sales" engine="innodb" comment="Order Team Label State">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" default="0" comment="Label Version"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_ORDERGRID_LABEL_STATE_ORDER_ID_SALES_ORDER_ENTITY_ID"
+                    table="kramkit_ordergrid_label_state" column="order_id" referenceTable="sales_order"
+                    referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_ordergrid_label_assignment" resource="sales" engine="innodb" comment="Order Team Label Assignments">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order ID"/>
+        <column xsi:type="varchar" name="label_code" nullable="false" length="32" comment="Team Label Code"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+            <column name="label_code"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_ORDERGRID_LABEL_ASSIGNMENT_ORDER_ID_LABEL_STATE"
+                    table="kramkit_ordergrid_label_assignment" column="order_id" referenceTable="kramkit_ordergrid_label_state"
+                    referenceColumn="order_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_ORDERGRID_LABEL_ASSIGNMENT_LABEL_CODE_ORDER_ID" indexType="btree">
+            <column name="label_code"/>
+            <column name="order_id"/>
+        </index>
+    </table>
+    <table name="kramkit_ordergrid_label_history" resource="sales" engine="innodb" comment="Order Team Label Audit History">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Label Version After Change"/>
+        <column xsi:type="int" name="actor_id" unsigned="true" nullable="false" comment="Admin User ID"/>
+        <column xsi:type="varchar" name="actor_username" nullable="false" length="40" comment="Admin Username at Change"/>
+        <column xsi:type="text" name="old_labels" nullable="false" comment="Previous Team Label Codes"/>
+        <column xsi:type="text" name="new_labels" nullable="false" comment="New Team Label Codes"/>
+        <column xsi:type="datetime" name="created_at" nullable="false" on_update="false" comment="Change Time UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+            <column name="version"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_ORDERGRID_LABEL_HISTORY_ORDER_ID_LABEL_STATE"
+                    table="kramkit_ordergrid_label_history" column="order_id" referenceTable="kramkit_ordergrid_label_state"
+                    referenceColumn="order_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_ordergrid_partial" resource="sales" engine="innodb" comment="Partial Shipment Candidates">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order ID"/>
+        <column xsi:type="smallint" name="dirty" unsigned="true" nullable="false" default="1"
+                comment="Check Current Lines Until Refreshed"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+        </constraint>
+        <index referenceId="KRAMKIT_ORDERGRID_PARTIAL_DIRTY_ORDER_ID" indexType="btree">
+            <column name="dirty"/>
+            <column name="order_id"/>
+        </index>
+    </table>
+    <table name="kramkit_ordergrid_partial_state" resource="sales" engine="innodb" comment="Partial Shipment Index State">
+        <column xsi:type="smallint" name="id" unsigned="true" nullable="false" comment="Single State Row"/>
+        <column xsi:type="varchar" name="phase" length="16" nullable="false" comment="Index Phase"/>
+        <column xsi:type="varchar" name="signature" length="64" nullable="false" comment="Capture and Calculation Version"/>
+        <column xsi:type="int" name="last_id" unsigned="true" default="0" nullable="false" comment="Last Indexed Order"/>
+        <column xsi:type="int" name="target_id" unsigned="true" default="0" nullable="false" comment="Build Upper Bound"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+</schema>
